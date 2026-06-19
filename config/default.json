@@ -1,0 +1,45 @@
+{
+  "initial_capital": 20000.0,
+  "risk_free_rate": 0.02,
+  "training_start": "2016-01-01",
+  "training_end": "2023-12-31",
+  "testing_start": "2024-01-01",
+  "testing_end": "2025-12-31",
+  "walk_forward_retrain_days": 63,
+  "monte_carlo_simulations": 10000,
+  "random_seed": 42,
+  "logging_level": "INFO",
+  "paths": {
+    "data_candidates": [
+      "sp500_2016_2025_ohlcv.csv",
+      "data/sp500_2016_2025_ohlcv.csv",
+      "data/SP500_2016_2025_OHLCV.csv"
+    ],
+    "results_dir": "results",
+    "log_dir": "logs"
+  },
+  "futures": {
+    "symbol": "MES",
+    "description": "Micro E-mini S&P 500 futures proxy",
+    "point_value": 5.0,
+    "tick_size": 0.25,
+    "tick_value": 1.25,
+    "commission_per_contract": 1.20,
+    "slippage_ticks": 1.0,
+    "initial_margin_per_contract": 1320.0,
+    "maintenance_margin_per_contract": 1200.0
+  },
+  "risk": {
+    "max_risk_per_trade": 0.01,
+    "annual_volatility_target": 0.12,
+    "kelly_fraction": 0.25,
+    "max_contracts": 10,
+    "max_margin_usage": 0.75,
+    "min_edge_probability": 0.505
+  },
+  "regime": {
+    "lookback": 60,
+    "n_states": 5,
+    "bayesian_update_rate": 0.12
+  }
+}
